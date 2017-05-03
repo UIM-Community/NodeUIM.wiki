@@ -47,9 +47,9 @@ const Options = {
 const getRobots = Nimsoft.Request(Options);
 getRobots({ args: ['robotname'] })
 .then( PDS => {
-    const hubsArr = PDS.get('hubslist'); 
-    hubsArr.forEach( hub => {
-        logger.info(hub.name);
+    const robotsArr = PDS.get('robotlist'); 
+    robotsArr .forEach( robot => {
+        logger.info(robot.name);
     }); 
 })
 .catch( err => {
