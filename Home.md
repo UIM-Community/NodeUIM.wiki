@@ -1,29 +1,62 @@
 # NodeUIM API 
 
-# PU
+# Request
 
 ```js
-interfaces INimRequest {
-    path: string; // default: hub
-    callback: string; // default: _status
-    timeout: number; // default: 5000 (5 secondes)
-    debug: boolean; // default: false
-    maxBuffer: number; // default: 3000kb
-    encoding: string; // default: utf8
+interface IRequest {
+    path: string,
+    callback: string,
+    timeout: number,
+    debug: boolean,
+    maxBuffer: number,
+    encoding: string
 }
 ```
 
-Example : 
+Example (gethubs callback) : 
 
 ```js
-let Options = {
+const Options = {
     callback: 'gethubs',
-    maxBuffer: 1024 * 400, // 400KB
-    timeout: 10000, // Millisecond
-    encoding: 'utf8'
+    timeout: 1500, 
 }
-nimSDK.pu(Options).then( Response => {
-    // Response.rc, Response.map 
-}).catch( PUObject => {
-    console.log(PUObject.error);
+
+const getHubs = Nimsoft.Request(Options);
+getHubs()
+.then( PDS => {
+    const hubsArr = PDS.get('hubslist'); 
+    hubsArr.forEach( hub => {
+        logger.info(hub.name);
+    }); 
+})
+.catch( err => {
+    logger.info(err.message);
 });
+```
+
+If you have parameter to send just add the argument `args` with an array or a PDS object.
+
+Example with getrobots callback : 
+
+```js
+const Options = {
+    callback: 'getrobots',
+    timeout: 1500, // Millisecond
+}
+
+const getRobots = Nimsoft.Request(Options);
+getRobots({ args: ['robotname'] })
+.then( PDS => {
+    const hubsArr = PDS.get('hubslist'); 
+    hubsArr.forEach( hub => {
+        logger.info(hub.name);
+    }); 
+})
+.catch( err => {
+    logger.info(err.message);
+});
+```
+
+You can write the same with PDS : 
+
+`{ args : new Nimsoft.PDS('robotname') }`
