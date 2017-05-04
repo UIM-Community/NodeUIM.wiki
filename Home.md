@@ -1,58 +1,14 @@
-# NodeUIM API 
+# NodeUIM 
 
-# Request
-
+## Constants
 ```js
-interface IRequest {
-    path: string,
-    callback: string,
-    timeout: number,
-    debug: boolean,
-    maxBuffer: number,
-    encoding: string
-}
+const nodeuim = require('nodeuim');
+
+console.log(nodeuim.NIMOK); // Return 0
+console.log(nodeuim.NOARG); // Return ""
 ```
 
-Example (gethubs callback) : 
-
-```js
-const Options = {
-    callback: 'gethubs',
-    timeout: 1500, 
-}
-
-const getHubs = Nimsoft.Request(Options);
-getHubs()
-.then( PDS => {
-    const hubsArr = PDS.get('hubslist'); 
-    hubsArr.forEach( hub => {
-        logger.info(hub.name);
-    }); 
-})
-.catch( err => logger.info(err) );
-```
-
-If you have parameter to send just add the argument `args` with an array or a PDS object.
-
-Example with getrobots callback : 
-
-```js
-const Options = {
-    callback: 'getrobots',
-    timeout: 1500, // Millisecond
-}
-
-const getRobots = Nimsoft.Request(Options);
-getRobots({ args: new PDS(void 0,void 0) })
-.then( PDS => {
-    const robotsArr = PDS.get('robotlist'); 
-    robotsArr .forEach( robot => {
-        logger.info(robot.name);
-    }); 
-})
-.catch( err => logger.info(err) );
-```
-
-You can write the same with PDS : 
-
-`{ args : new Nimsoft.PDS('robotname') }`
+## API
+- [Request Method](request.md)
+- PDS Object
+- Logger
