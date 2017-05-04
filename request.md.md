@@ -42,8 +42,6 @@ getHubs()
 .catch( err => logger.info(err) );
 ```
 
-If you have parameter to send just add the argument `args` with an array or a PDS object.
-
 Example with getrobots callback : 
 
 ```js
@@ -63,6 +61,5 @@ getRobots({ args: new PDS(void 0,void 0) })
 .catch( err => logger.info(err) );
 ```
 
-You can write the same with PDS : 
+Request child function return a Promise so you can play with `async/await` keywords as well since Node7.7+
 
-`{ args : new Nimsoft.PDS('robotname') }`
