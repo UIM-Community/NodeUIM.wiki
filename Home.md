@@ -29,7 +29,7 @@ getHubs()
         logger.info(hub.name);
     }); 
 })
-.catch( err => logger.info(err.message) );
+.catch( err => logger.info(err) );
 ```
 
 If you have parameter to send just add the argument `args` with an array or a PDS object.
