@@ -10,5 +10,5 @@ console.log(nodeuim.NOARG); // Return ""
 
 ## API
 - [Request Method](request.md)
-- PDS Object
-- Logger
+- [PDS Object](pds.md)
+- [Logger](logger.md)
