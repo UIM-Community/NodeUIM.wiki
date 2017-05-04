@@ -29,9 +29,7 @@ getHubs()
         logger.info(hub.name);
     }); 
 })
-.catch( err => {
-    logger.info(err.message);
-});
+.catch( err => logger.info(err.message) );
 ```
 
 If you have parameter to send just add the argument `args` with an array or a PDS object.
@@ -45,16 +43,14 @@ const Options = {
 }
 
 const getRobots = Nimsoft.Request(Options);
-getRobots({ args: ['robotname'] })
+getRobots({ args: new PDS(void 0,void 0) })
 .then( PDS => {
     const robotsArr = PDS.get('robotlist'); 
     robotsArr .forEach( robot => {
         logger.info(robot.name);
     }); 
 })
-.catch( err => {
-    logger.info(err.message);
-});
+.catch( err => logger.info(err) );
 ```
 
 You can write the same with PDS : 
